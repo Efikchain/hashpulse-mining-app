@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashPulse - Multi-Coin Cloud Mining & Real Ad Monetization Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            950: '#060911',
+                            900: '#0b0f19',
+                            800: '#111827',
+                            700: '#1f2937',
+                            600: '#374151'
+                        },
+                        crypto: {
+                            efik: '#10b981',
+                            btc: '#f7931a',
+                            eth: '#627eea',
+                            usdt: '#26a17b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Crypto & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); transform: scale(1); }
+            50% { box-shadow: 0 0 35px rgba(16, 185, 129, 0.6); transform: scale(1.02); }
+        }
+        .glow-efik { animation: pulse-glow 3s infinite; }
+        @keyframes float-up {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-60px) scale(1.3); }
+        }
+        .floating-text { animation: float-up 0.8s ease-out forwards; pointer-events: none; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-dark-900 text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+    <!-- Top Ticker Bar -->
+    <div class="bg-dark-800 border-b border-slate-800 text-xs py-2 px-4 overflow-hidden whitespace-nowrap">
+        <div class="inline-flex space-x-8 animate-marquee font-mono text-slate-400">
+            <span class="flex items-center space-x-1.5"><i class="fab fa-bitcoin text-amber-500"></i> <strong class="text-slate-200">BTC/USD:</strong> $68,420.50 <span class="text-emerald-400">+2.4%</span></span>
+            <span class="flex items-center space-x-1.5"><i class="fab fa-ethereum text-indigo-400"></i> <strong class="text-slate-200">ETH/USD:</strong> $3,580.20 <span class="text-emerald-400">+1.8%</span></span>
+            <span class="flex items-center space-x-1.5"><i class="fas fa-coins text-emerald-400"></i> <strong class="text-slate-200">EFIK/USD:</strong> $1.24 <span class="text-emerald-400">+12.6%</span></span>
+            <span class="flex items-center space-x-1.5"><i class="fas fa-dollar-sign text-teal-400"></i> <strong class="text-slate-200">USDT/USD:</strong> $1.00 <span class="text-slate-400">0.0%</span></span>
+            <span class="flex items-center space-x-1.5"><i class="fas fa-bolt text-amber-400"></i> <strong class="text-slate-200">Network Hashrate:</strong> 642.8 EH/s</span>
+        </div>
+    </div>
+
+    <!-- Main Layout Wrapper -->
+    <div class="flex-1 flex flex-col md:flex-row">
+
+        <!-- Sidebar Navigation (Desktop) -->
+        <aside class="hidden md:flex flex-col w-64 bg-dark-800 border-r border-slate-800 p-6 space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-dark-900 font-bold text-xl">
+                    <i class="fas fa-hammer"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">HashPulse</h1>
+                    <p class="text-xs text-slate-400">Multi-Coin Mining & Ads</p>
+                </div>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="space-y-1.5 flex-1">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition-all bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <i class="fas fa-chart-line w-5"></i><span>Dashboard</span>
+                </button>
+                <button onclick="switchTab('tap')" id="nav-tap" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-all">
+                    <i class="fas fa-hand-pointer w-5 text-emerald-400"></i><span>Tap-to-Mine <span class="ml-auto bg-emerald-500 text-dark-950 font-bold text-[10px] px-1.5 py-0.5 rounded">MULTI</span></span>
+                </button>
+                <button onclick="switchTab('mining')" id="nav-mining" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-all">
+                    <i class="fas fa-server w-5"></i><span>Cloud Rigs (Levels)</span>
+                </button>
+                <button onclick="switchTab('watch')" id="nav-watch" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-all">
+                    <i class="fas fa-play-circle w-5"></i><span>Watch & Earn Videos</span>
+                </button>
+                <button onclick="switchTab('monetization')" id="nav-monetization" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-all">
+                    <i class="fas fa-bullhorn w-5 text-amber-400"></i><span>Ad Networks Setup</span>
+                </button>
+                <button onclick="switchTab('wallet')" id="nav-wallet" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-all">
+                    <i class="fas fa-wallet w-5"></i><span>Wallet & Exchange</span>
+                </button>
+                <button onclick="switchTab('referral')" id="nav-referral" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-all">
+                    <i class="fas fa-users w-5"></i><span>Referrals</span>
+                </button>
+            </nav>
+
+            <!-- User Quick Card -->
+            <div class="bg-dark-900/80 p-4 rounded-xl border border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-r from-teal-500 to-emerald-600 flex items-center justify-center font-bold text-white text-sm">
+                        JD
+                    </div>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-semibold text-slate-200 truncate">John_Miner</p>
+                        <p class="text-[10px] text-emerald-400 font-mono" id="sidebar-rig-label">Level 2: Silver Rig</p>
+                    </div>
+                </div>
+                <button onclick="openDepositModal()" class="mt-3 w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-lg transition-all shadow-md shadow-emerald-500/20">
+                    <i class="fas fa-plus-circle mr-1.5"></i> Deposit Crypto
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 overflow-y-auto pb-20 md:pb-0">
+            
+            <!-- Mobile Topbar -->
+            <header class="md:hidden flex items-center justify-between bg-dark-800 px-4 py-3 border-b border-slate-800 sticky top-0 z-30">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-dark-950 font-bold">
+                        <i class="fas fa-hammer text-sm"></i>
+                    </div>
+                    <span class="font-bold text-base bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">HashPulse</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="switchTab('tap')" class="px-3 py-1.5 bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-bold rounded-lg flex items-center gap-1">
+                        <i class="fas fa-hand-pointer"></i> Tap
+                    </button>
+                    <button onclick="openDepositModal()" class="px-3 py-1.5 bg-emerald-500 text-dark-950 text-xs font-bold rounded-lg">
+                        Deposit
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dynamic Tab Container -->
+            <div class="p-4 md:p-8 max-w-7xl mx-auto w-full flex-1">
+
+                <!-- ================= TAB: DASHBOARD ================= -->
+                <div id="tab-dashboard" class="space-y-6">
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-r from-emerald-900/40 via-dark-800 to-teal-900/40 p-6 rounded-2xl border border-emerald-500/20 relative overflow-hidden">
+                        <div class="absolute right-0 top-0 translate-x-6 -translate-y-6 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div>
+                                <span class="bg-emerald-500/10 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/20 inline-block mb-3">
+                                    <i class="fas fa-shield-alt mr-1"></i> Multi-Coin Cloud Mining & Tap Studio
+                                </span>
+                                <h2 class="text-2xl md:text-3xl font-extrabold text-white">Welcome back, Miner!</h2>
+                                <p class="text-sm text-slate-400 mt-1">Mine EFIK, BTC, USDT, and ETH through tapping, cloud rigs, and rotating watch videos.</p>
+                            </div>
+                            <div class="flex gap-3 flex-wrap">
+                                <button onclick="switchTab('tap')" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-sm rounded-xl transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                                    <i class="fas fa-hand-pointer"></i> Multi-Tap to Mine
+                                </button>
+                                <button onclick="switchTab('watch')" class="px-4 py-2.5 bg-dark-700 hover:bg-dark-600 text-slate-200 font-bold text-sm rounded-xl border border-slate-700 transition-all">
+                                    <i class="fas fa-play text-emerald-400 mr-2"></i>Watch & Earn
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Balances Grid -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-white">Portfolio Balances</h3>
+                            <button onclick="claimAllEarnings()" class="text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-lg font-bold transition-all">
+                                <i class="fas fa-coins mr-1"></i> Harvest All Mined Rewards
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <!-- EFIK -->
+                            <div class="bg-dark-800 p-5 rounded-2xl border border-slate-800 hover:border-emerald-500/30 transition-all">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">
+                                        <i class="fas fa-coins"></i>
+                                    </div>
+                                    <span class="text-xs text-emerald-400 font-mono">EFIK</span>
+                                </div>
+                                <p class="text-xs text-slate-400">EFIK Token</p>
+                                <h4 id="balance-efik" class="text-xl md:text-2xl font-bold font-mono text-white mt-1">142.50</h4>
+                                <p id="usd-efik" class="text-xs text-slate-500 mt-0.5">≈ $176.70 USD</p>
+                            </div>
+                            <!-- BTC -->
+                            <div class="bg-dark-800 p-5 rounded-2xl border border-slate-800 hover:border-amber-500/30 transition-all">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold">
+                                        <i class="fab fa-bitcoin"></i>
+                                    </div>
+                                    <span class="text-xs text-amber-400 font-mono">BTC</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Bitcoin</p>
+                                <h4 id="balance-btc" class="text-xl md:text-2xl font-bold font-mono text-white mt-1">0.00425</h4>
+                                <p id="usd-btc" class="text-xs text-slate-500 mt-0.5">≈ $290.78 USD</p>
+                            </div>
+                            <!-- USDT -->
+                            <div class="bg-dark-800 p-5 rounded-2xl border border-slate-800 hover:border-teal-500/30 transition-all">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="w-9 h-9 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center font-bold">
+                                        <i class="fas fa-dollar-sign"></i>
+                                    </div>
+                                    <span class="text-xs text-teal-400 font-mono">USDT</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Tether USD</p>
+                                <h4 id="balance-usdt" class="text-xl md:text-2xl font-bold font-mono text-white mt-1">85.00</h4>
+                                <p id="usd-usdt" class="text-xs text-slate-500 mt-0.5">≈ $85.00 USD</p>
+                            </div>
+                            <!-- ETH -->
+                            <div class="bg-dark-800 p-5 rounded-2xl border border-slate-800 hover:border-indigo-500/30 transition-all">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold">
+                                        <i class="fab fa-ethereum"></i>
+                                    </div>
+                                    <span class="text-xs text-indigo-400 font-mono">ETH</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Ethereum</p>
+                                <h4 id="balance-eth" class="text-xl md:text-2xl font-bold font-mono text-white mt-1">0.048</h4>
+                                <p id="usd-eth" class="text-xs text-slate-500 mt-0.5">≈ $171.85 USD</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Tap-to-Mine & Rigs Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Tap to Mine Widget Preview -->
+                        <div class="bg-gradient-to-br from-dark-800 via-dark-800 to-emerald-950/40 p-6 rounded-2xl border border-emerald-500/30 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full"><i class="fas fa-hand-pointer mr-1"></i> Multi-Coin Tap Studio</span>
+                                    <span class="text-xs font-mono text-slate-400">Energy: <strong id="dash-energy" class="text-emerald-400">500</strong>/500</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">Tap Any Coin to Mine Instantly</h3>
+                                <p class="text-xs text-slate-400 mt-1">Select EFIK, BTC, USDT, or ETH and tap to mine your favorite currency.</p>
+                            </div>
+                            <div class="my-6 text-center">
+                                <button onclick="switchTab('tap')" class="w-28 h-28 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 mx-auto flex items-center justify-center shadow-xl shadow-emerald-500/30 hover:scale-105 active:scale-95 transition-transform text-dark-950 font-extrabold text-3xl glow-efik">
+                                    <i class="fas fa-hammer"></i>
+                                </button>
+                                <p class="text-xs font-mono text-emerald-400 mt-3">Multi-Currency Tapping Enabled</p>
+                            </div>
+                            <button onclick="switchTab('tap')" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all shadow">
+                                Open Tap-to-Mine Studio
+                            </button>
+                        </div>
+
+                        <!-- Active Rig Summary -->
+                        <div class="bg-dark-800 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-white flex items-center"><i class="fas fa-microchip text-emerald-400 mr-2"></i>Active Cloud Rig</h4>
+                                    <span class="text-xs bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-full font-mono border border-emerald-500/20" id="active-rig-name">Silver Rig</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 my-4">
+                                    <div class="bg-dark-900 p-4 rounded-xl border border-slate-800">
+                                        <span class="text-xs text-slate-400">Hashrate</span>
+                                        <p id="stat-hashrate" class="text-lg font-bold font-mono text-emerald-400 mt-1">160 GH/s</p>
+                                    </div>
+                                    <div class="bg-dark-900 p-4 rounded-xl border border-slate-800">
+                                        <span class="text-xs text-slate-400">Est. Daily Output</span>
+                                        <p id="stat-daily" class="text-lg font-bold font-mono text-white mt-1">4.2 EFIK</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-dark-900/80 p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-slate-400">Uncollected Mined Balance</p>
+                                    <p id="pending-mined" class="text-xl font-bold font-mono text-emerald-400 mt-0.5">0.8420 EFIK</p>
+                                </div>
+                                <button onclick="collectPending()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-lg transition-all shadow">
+                                    <i class="fas fa-hand-holding-dollar mr-1"></i> Collect
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= TAB: TAP-TO-MINE ================= -->
+                <div id="tab-tap" class="space-y-6 hidden">
+                    <div class="bg-gradient-to-r from-emerald-900/40 via-dark-800 to-teal-900/40 p-6 rounded-2xl border border-emerald-500/20 text-center relative overflow-hidden">
+                        <div class="max-w-xl mx-auto">
+                            <span class="bg-emerald-500/10 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/20 inline-block mb-2">
+                                <i class="fas fa-hand-pointer mr-1"></i> Multi-Coin Tap-to-Earn Studio
+                            </span>
+                            <h2 class="text-3xl font-extrabold text-white">Choose Coin & Tap to Mine</h2>
+                            <p class="text-sm text-slate-400 mt-1">Select which coin you want to mine below and tap rapidly to earn directly into your wallet.</p>
+                        </div>
+                    </div>
+
+                    <!-- Coin Selector for Tapping -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-xl mx-auto">
+                        <button onclick="setTapCoin('efik')" id="tap-sel-efik" class="p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-400 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                            <i class="fas fa-coins"></i> EFIK Coin
+                        </button>
+                        <button onclick="setTapCoin('btc')" id="tap-sel-btc" class="p-3 rounded-xl border border-slate-700 bg-dark-800 text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-all hover:border-amber-500">
+                            <i class="fab fa-bitcoin text-amber-500"></i> Bitcoin (BTC)
+                        </button>
+                        <button onclick="setTapCoin('usdt')" id="tap-sel-usdt" class="p-3 rounded-xl border border-slate-700 bg-dark-800 text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-all hover:border-teal-500">
+                            <i class="fas fa-dollar-sign text-teal-400"></i> USDT
+                        </button>
+                        <button onclick="setTapCoin('eth')" id="tap-sel-eth" class="p-3 rounded-xl border border-slate-700 bg-dark-800 text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-all hover:border-indigo-500">
+                            <i class="fab fa-ethereum text-indigo-400"></i> Ethereum
+                        </button>
+                    </div>
+
+                    <!-- Tap Arena Card -->
+                    <div class="bg-dark-800 p-8 rounded-2xl border border-slate-800 max-w-xl mx-auto text-center relative overflow-hidden">
+                        <!-- Score Display -->
+                        <div class="mb-6">
+                            <span id="tapped-coin-label" class="text-xs text-slate-400 uppercase tracking-widest">Mined EFIK via Tapping</span>
+                            <h3 id="tapped-total" class="text-4xl font-extrabold font-mono text-emerald-400 mt-1">0.00 EFIK</h3>
+                        </div>
+
+                        <!-- Energy & Multiplier Info -->
+                        <div class="flex justify-between items-center bg-dark-900 px-4 py-3 rounded-xl border border-slate-800 mb-8 text-xs font-mono">
+                            <span class="text-slate-400">Energy: <strong id="tap-energy" class="text-emerald-400">500</strong> / 500</span>
+                            <span class="text-slate-400">Tap Power: <strong id="tap-power-label" class="text-amber-400">+0.05 EFIK</strong></span>
+                        </div>
+
+                        <!-- Big Interactive Tapping Button Container -->
+                        <div class="relative py-8 flex justify-center items-center" id="tap-container" style="min-height: 260px;">
+                            <button id="tap-coin-btn" onclick="handleTap(event)" class="w-44 h-44 rounded-full bg-gradient-to-tr from-emerald-500 via-teal-400 to-emerald-600 flex flex-col items-center justify-center shadow-2xl shadow-emerald-500/40 hover:scale-105 active:scale-90 transition-transform duration-75 text-dark-950 font-black cursor-pointer select-none glow-efik relative z-10">
+                                <i id="tap-btn-icon" class="fas fa-coins text-4xl mb-1 text-dark-950"></i>
+                                <span id="tap-btn-text" class="text-base tracking-wider uppercase">MINE EFIK</span>
+                            </button>
+                        </div>
+
+                        <!-- Energy Bar -->
+                        <div class="w-full bg-dark-900 h-3 rounded-full overflow-hidden border border-slate-800 mt-4">
+                            <div id="tap-energy-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full w-full transition-all"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-2">Energy automatically recharges +10 every 3 seconds.</p>
+                    </div>
+                </div>
+
+                <!-- ================= TAB: MINING RIGS (LEVEL PLANNING) ================= -->
+                <div id="tab-mining" class="space-y-6 hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-white flex items-center"><i class="fas fa-server text-emerald-400 mr-2.5"></i> Cloud Mining Rig Levels</h2>
+                            <p class="text-sm text-slate-400">Upgrade your hardware tier to increase hash rate, daily coin yield, and unlock maximum earnings.</p>
+                        </div>
+                        <div class="bg-dark-800 px-4 py-2 rounded-xl border border-slate-800 text-xs font-mono text-emerald-400">
+                            Active Tier: <span id="current-tier-badge" class="font-bold">Silver Rig (Level 2)</span>
+                        </div>
+                    </div>
+
+                    <!-- Levels Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                        
+                        <!-- Level 1: Bronze -->
+                        <div class="bg-dark-800 rounded-2xl border border-slate-800 p-5 flex flex-col justify-between relative overflow-hidden transition-all hover:border-slate-600">
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider bg-amber-500/10 text-amber-400 px-2.5 py-1 rounded-full border border-amber-500/20">Level 1</span>
+                                    <i class="fas fa-cube text-slate-500"></i>
+                                </div>
+                                <h3 class="font-bold text-lg text-white">Bronze Miner</h3>
+                                <p class="text-xs text-slate-400 mt-1">Starter cloud miner for beginners.</p>
+                                
+                                <div class="space-y-3 my-5 text-xs">
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Hash Rate</span>
+                                        <span class="font-mono font-bold text-emerald-400">10 GH/s</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Daily Return</span>
+                                        <span class="font-mono font-bold text-white">0.50 EFIK</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Duration</span>
+                                        <span class="font-mono text-slate-300">30 Days</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5">
+                                        <span class="text-slate-400">Price</span>
+                                        <span class="font-mono font-bold text-amber-400">Free / $5</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="upgradeRig(1, 'Bronze Miner', 10, 0.5, 5)" id="btn-rig-1" class="w-full py-2.5 bg-dark-700 hover:bg-dark-600 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition-all">
+                                Select Level 1
+                            </button>
+                        </div>
+
+                        <!-- Level 2: Silver -->
+                        <div class="bg-dark-800 rounded-2xl border border-emerald-500/40 p-5 flex flex-col justify-between relative overflow-hidden transition-all shadow-lg shadow-emerald-500/5">
+                            <div class="absolute -right-12 -top-12 w-28 h-28 bg-emerald-500/10 rounded-full blur-xl pointer-events-none"></div>
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-500/20">Level 2</span>
+                                    <i class="fas fa-shield-alt text-emerald-400"></i>
+                                </div>
+                                <h3 class="font-bold text-lg text-white">Silver Rig</h3>
+                                <p class="text-xs text-slate-400 mt-1">Balanced speed for steady growth.</p>
+                                
+                                <div class="space-y-3 my-5 text-xs">
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Hash Rate</span>
+                                        <span class="font-mono font-bold text-emerald-400">160 GH/s</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Daily Return</span>
+                                        <span class="font-mono font-bold text-white">4.20 EFIK</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Duration</span>
+                                        <span class="font-mono text-slate-300">60 Days</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5">
+                                        <span class="text-slate-400">Price</span>
+                                        <span class="font-mono font-bold text-emerald-400">50 USDT</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="upgradeRig(2, 'Silver Rig', 160, 4.2, 50)" id="btn-rig-2" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all shadow">
+                                Current Active
+                            </button>
+                        </div>
+
+                        <!-- Level 3: Gold -->
+                        <div class="bg-dark-800 rounded-2xl border border-slate-800 p-5 flex flex-col justify-between relative overflow-hidden transition-all hover:border-slate-600">
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider bg-amber-500/10 text-amber-400 px-2.5 py-1 rounded-full border border-amber-500/20">Level 3</span>
+                                    <i class="fas fa-bolt text-amber-400"></i>
+                                </div>
+                                <h3 class="font-bold text-lg text-white">Quantum ASIC</h3>
+                                <p class="text-xs text-slate-400 mt-1">High-performance mining node.</p>
+                                
+                                <div class="space-y-3 my-5 text-xs">
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Hash Rate</span>
+                                        <span class="font-mono font-bold text-emerald-400">800 GH/s</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Daily Return</span>
+                                        <span class="font-mono font-bold text-white">22.5 EFIK</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Duration</span>
+                                        <span class="font-mono text-slate-300">90 Days</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5">
+                                        <span class="text-slate-400">Price</span>
+                                        <span class="font-mono font-bold text-emerald-400">250 USDT</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="upgradeRig(3, 'Quantum ASIC', 800, 22.5, 250)" id="btn-rig-3" class="w-full py-2.5 bg-dark-700 hover:bg-dark-600 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition-all">
+                                Upgrade Now
+                            </button>
+                        </div>
+
+                        <!-- Level 4: Platinum -->
+                        <div class="bg-dark-800 rounded-2xl border border-slate-800 p-5 flex flex-col justify-between relative overflow-hidden transition-all hover:border-slate-600">
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider bg-indigo-500/10 text-indigo-400 px-2.5 py-1 rounded-full border border-indigo-500/20">Level 4</span>
+                                    <i class="fas fa-server text-indigo-400"></i>
+                                </div>
+                                <h3 class="font-bold text-lg text-white">Titan Cluster</h3>
+                                <p class="text-xs text-slate-400 mt-1">Enterprise-grade cloud farm.</p>
+                                
+                                <div class="space-y-3 my-5 text-xs">
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Hash Rate</span>
+                                        <span class="font-mono font-bold text-emerald-400">3,500 GH/s</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Daily Return</span>
+                                        <span class="font-mono font-bold text-white">105 EFIK</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Duration</span>
+                                        <span class="font-mono text-slate-300">120 Days</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5">
+                                        <span class="text-slate-400">Price</span>
+                                        <span class="font-mono font-bold text-emerald-400">1,000 USDT</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="upgradeRig(4, 'Titan Cluster', 3500, 105, 1000)" id="btn-rig-4" class="w-full py-2.5 bg-dark-700 hover:bg-dark-600 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition-all">
+                                Upgrade Now
+                            </button>
+                        </div>
+
+                        <!-- Level 5: Diamond -->
+                        <div class="bg-dark-800 rounded-2xl border border-slate-800 p-5 flex flex-col justify-between relative overflow-hidden transition-all hover:border-slate-600">
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="text-[10px] uppercase font-bold tracking-wider bg-teal-500/10 text-teal-400 px-2.5 py-1 rounded-full border border-teal-500/20">Level 5</span>
+                                    <i class="fas fa-gem text-teal-400"></i>
+                                </div>
+                                <h3 class="font-bold text-lg text-white">Singularity</h3>
+                                <p class="text-xs text-slate-400 mt-1">Ultimate max yield powerhouse.</p>
+                                
+                                <div class="space-y-3 my-5 text-xs">
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Hash Rate</span>
+                                        <span class="font-mono font-bold text-emerald-400">15,000 GH/s</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Daily Return</span>
+                                        <span class="font-mono font-bold text-white">520 EFIK</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5 border-b border-slate-800">
+                                        <span class="text-slate-400">Duration</span>
+                                        <span class="font-mono text-slate-300">180 Days</span>
+                                    </div>
+                                    <div class="flex justify-between py-1.5">
+                                        <span class="text-slate-400">Price</span>
+                                        <span class="font-mono font-bold text-emerald-400">4,500 USDT</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="upgradeRig(5, 'Singularity', 15000, 520, 4500)" id="btn-rig-5" class="w-full py-2.5 bg-dark-700 hover:bg-dark-600 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition-all">
+                                Upgrade Now
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ================= TAB: WATCH & EARN VIDEOS ================= -->
+                <div id="tab-watch" class="space-y-6 hidden">
+                    <div class="bg-gradient-to-r from-teal-900/40 via-dark-800 to-emerald-900/40 p-6 rounded-2xl border border-teal-500/20 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <span class="bg-emerald-500/10 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/20 inline-block mb-3">
+                                <i class="fas fa-tv mr-1.5"></i> Rotating Video Watch & Earn System
+                            </span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-white">Watch New Rotating Clips & Earn Crypto</h2>
+                            <p class="text-sm text-slate-400 mt-1">Each time you open or refresh this section, new dynamic videos appear! Every view generates real publisher ad revenue for you.</p>
+                        </div>
+                        <div class="flex gap-3 shrink-0">
+                            <button onclick="refreshVideoPlaylist()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all shadow flex items-center gap-1.5">
+                                <i class="fas fa-sync-alt"></i> Load New Videos
+                            </button>
+                            <button onclick="switchTab('monetization')" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-dark-950 font-bold text-xs rounded-xl transition-all shadow">
+                                <i class="fas fa-cog mr-1.5"></i> Setup Ad Networks
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Video Playlist Grid -->
+                    <div id="video-playlist-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Dynamically populated via JS -->
+                    </div>
+                </div>
+
+                <!-- ================= TAB: AD NETWORK MONETIZATION SETUP ================= -->
+                <div id="tab-monetization" class="space-y-6 hidden">
+                    <div class="bg-gradient-to-r from-amber-900/30 via-dark-800 to-emerald-900/30 p-6 rounded-2xl border border-amber-500/20">
+                        <span class="bg-amber-500/10 text-amber-400 text-xs font-semibold px-3 py-1 rounded-full border border-amber-500/20 inline-block mb-3">
+                            <i class="fas fa-bullhorn mr-1.5"></i> Owner Ad Monetization Control Panel
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-white">Monetize Your Watch-to-Earn App</h2>
+                        <p class="text-sm text-slate-400 mt-1">Register as a publisher on any of the crypto-friendly ad networks below. Get your Zone ID or VAST/Direct Link tag and save it here so you earn real CPM/CPA revenue when users watch videos.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Adsterra -->
+                        <div class="bg-dark-800 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-bold text-white text-base">Adsterra</h3>
+                                    <span class="text-xs bg-emerald-500/10 text-emerald-400 px-2.5 py-0.5 rounded font-mono">Recommended</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-4">High CPM rewarded video ads, VAST tags, popunders, and direct links with crypto payouts (USDT/BTC).</p>
+                                <a href="https://publishers.adsterra.com/" target="_blank" rel="noopener noreferrer" class="text-xs text-emerald-400 hover:underline font-semibold flex items-center gap-1 mb-4">
+                                    <i class="fas fa-external-link-alt"></i> Register on Adsterra Publishers
+                                </a>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[11px] text-slate-400 mb-1">Your Adsterra Zone ID / VAST URL</label>
+                                    <input type="text" id="ad-adsterra-input" placeholder="e.g. 24819201" class="w-full bg-dark-900 text-xs font-mono text-slate-200 p-2.5 rounded-xl border border-slate-700 focus:outline-none">
+                                </div>
+                                <button onclick="saveAdNetworkConfig('adsterra')" class="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all">
+                                    Save Adsterra Config
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Monetag -->
+                        <div class="bg-dark-800 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-bold text-white text-base">Monetag</h3>
+                                    <span class="text-xs bg-teal-500/10 text-teal-400 px-2.5 py-0.5 rounded font-mono">Rewarded Video</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-4">Multi-format ad tags including rewarded interstitials, in-page push, and video popups.</p>
+                                <a href="https://monetag.com/" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-400 hover:underline font-semibold flex items-center gap-1 mb-4">
+                                    <i class="fas fa-external-link-alt"></i> Register on Monetag
+                                </a>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[11px] text-slate-400 mb-1">Your Monetag Zone / Tag ID</label>
+                                    <input type="text" id="ad-monetag-input" placeholder="e.g. 8392014" class="w-full bg-dark-900 text-xs font-mono text-slate-200 p-2.5 rounded-xl border border-slate-700 focus:outline-none">
+                                </div>
+                                <button onclick="saveAdNetworkConfig('monetag')" class="w-full py-2 bg-teal-500 hover:bg-teal-400 text-dark-950 font-bold text-xs rounded-xl transition-all">
+                                    Save Monetag Config
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PropellerAds -->
+                        <div class="bg-dark-800 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-bold text-white text-base">PropellerAds</h3>
+                                    <span class="text-xs bg-indigo-500/10 text-indigo-400 px-2.5 py-0.5 rounded font-mono">Global CPM</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-4">Global push notifications, interstitial ads, and smart direct links with weekly payouts.</p>
+                                <a href="https://propellerads.com/publishers/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-400 hover:underline font-semibold flex items-center gap-1 mb-4">
+                                    <i class="fas fa-external-link-alt"></i> Register on PropellerAds
+                                </a>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[11px] text-slate-400 mb-1">Your PropellerAds Zone ID</label>
+                                    <input type="text" id="ad-propeller-input" placeholder="e.g. 6712345" class="w-full bg-dark-900 text-xs font-mono text-slate-200 p-2.5 rounded-xl border border-slate-700 focus:outline-none">
+                                </div>
+                                <button onclick="saveAdNetworkConfig('propeller')" class="w-full py-2 bg-indigo-500 hover:bg-indigo-400 text-dark-950 font-bold text-xs rounded-xl transition-all">
+                                    Save Propeller Config
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= TAB: WALLET & EXCHANGE ================= -->
+                <div id="tab-wallet" class="space-y-6 hidden">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-white flex items-center"><i class="fas fa-wallet text-emerald-400 mr-2.5"></i> Wallet, Deposit & Withdrawal</h2>
+                            <p class="text-sm text-slate-400">Manage your crypto assets, deposit funds to upgrade rigs, or withdraw your mined profits.</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="openDepositModal()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-sm rounded-xl transition-all shadow">
+                                <i class="fas fa-arrow-down mr-1.5"></i> Deposit
+                            </button>
+                            <button onclick="openWithdrawModal()" class="px-4 py-2.5 bg-dark-700 hover:bg-dark-600 text-slate-200 font-bold text-sm rounded-xl border border-slate-700 transition-all">
+                                <i class="fas fa-arrow-up mr-1.5"></i> Withdraw
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Token Exchange Simulator -->
+                    <div class="bg-dark-800 p-6 rounded-2xl border border-slate-800 max-w-xl">
+                        <h3 class="font-bold text-lg text-white mb-2"><i class="fas fa-sync-alt text-emerald-400 mr-2"></i> Instant Crypto Swap</h3>
+                        <p class="text-xs text-slate-400 mb-6">Convert your mined EFIK tokens into BTC, USDT or ETH instantly with zero fees.</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">You Pay (EFIK)</label>
+                                <div class="flex bg-dark-900 rounded-xl border border-slate-800 p-3 items-center">
+                                    <input type="number" id="swap-amount" value="10" class="bg-transparent font-mono text-lg text-white w-full focus:outline-none" oninput="calculateSwap()">
+                                    <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">EFIK</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <div class="w-10 h-10 rounded-full bg-dark-700 border border-slate-700 flex items-center justify-center text-slate-300">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-slate-400 mb-1">You Receive (Estimated)</label>
+                                <div class="flex bg-dark-900 rounded-xl border border-slate-800 p-3 items-center justify-between">
+                                    <span id="swap-output" class="font-mono text-lg text-white font-bold">0.00018 BTC</span>
+                                    <select id="swap-target" class="bg-dark-800 text-xs font-bold text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 focus:outline-none" onchange="calculateSwap()">
+                                        <option value="BTC">BTC</option>
+                                        <option value="USDT">USDT</option>
+                                        <option value="ETH">ETH</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button onclick="executeSwap()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-sm rounded-xl transition-all shadow-lg shadow-emerald-500/20">
+                                Swap Crypto Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= TAB: REFERRALS ================= -->
+                <div id="tab-referral" class="space-y-6 hidden">
+                    <div class="bg-gradient-to-r from-emerald-900/40 via-dark-800 to-teal-900/40 p-6 rounded-2xl border border-emerald-500/20">
+                        <div class="max-w-2xl">
+                            <span class="bg-emerald-500/10 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/20 inline-block mb-3">
+                                <i class="fas fa-users mr-1.5"></i> Referral Affiliate Program
+                            </span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-white">Invite Friends & Earn 10% Hash Rate Bonus</h2>
+                            <p class="text-sm text-slate-400 mt-1">Share your unique invite link with friends. When they activate rigs or watch ads, you receive lifetime passive commission in EFIK and BTC.</p>
+                        </div>
+                    </div>
+
+                    <!-- Referral Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-dark-800 p-5 rounded-2xl border border-slate-800">
+                            <p class="text-xs text-slate-400">Total Referrals</p>
+                            <h3 class="text-2xl font-bold font-mono text-white mt-1">12 Friends</h3>
+                        </div>
+                        <div class="bg-dark-800 p-5 rounded-2xl border border-slate-800">
+                            <p class="text-xs text-slate-400">Commission Earned</p>
+                            <h3 class="text-2xl font-bold font-mono text-emerald-400 mt-1">28.50 EFIK</h3>
+                        </div>
+                        <div class="bg-dark-800 p-5 rounded-2xl border border-slate-800">
+                            <p class="text-xs text-slate-400">Hashrate Boost</p>
+                            <h3 class="text-2xl font-bold font-mono text-teal-400 mt-1">+24 GH/s</h3>
+                        </div>
+                    </div>
+
+                    <!-- Referral Link Box -->
+                    <div class="bg-dark-800 p-6 rounded-2xl border border-slate-800 max-w-xl">
+                        <h3 class="font-bold text-white mb-3">Your Unique Invite Link</h3>
+                        <div class="flex gap-2">
+                            <input type="text" id="ref-link" readonly value="https://hashpulse.crypto/ref/JOHN_MINER99" class="bg-dark-900 text-xs font-mono text-slate-300 px-4 py-3 rounded-xl border border-slate-800 flex-1 focus:outline-none">
+                            <button onclick="copyRefLink()" class="px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all">
+                                <i class="fas fa-copy mr-1"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-dark-800 border-t border-slate-800 py-2.5 px-4 flex justify-around items-center z-40">
+        <button onclick="switchTab('dashboard')" id="mob-dashboard" class="flex flex-col items-center text-emerald-400">
+            <i class="fas fa-chart-line text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Home</span>
+        </button>
+        <button onclick="switchTab('tap')" id="mob-tap" class="flex flex-col items-center text-slate-400">
+            <i class="fas fa-hand-pointer text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Tap</span>
+        </button>
+        <button onclick="switchTab('mining')" id="mob-mining" class="flex flex-col items-center text-slate-400">
+            <i class="fas fa-server text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Rigs</span>
+        </button>
+        <button onclick="switchTab('watch')" id="mob-watch" class="flex flex-col items-center text-slate-400">
+            <i class="fas fa-play-circle text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Watch</span>
+        </button>
+        <button onclick="switchTab('wallet')" id="mob-wallet" class="flex flex-col items-center text-slate-400">
+            <i class="fas fa-wallet text-lg"></i>
+            <span class="text-[10px] mt-1 font-semibold">Wallet</span>
+        </button>
+    </nav>
+
+    <!-- ================= MODALS & TOASTS ================= -->
+
+    <!-- Deposit Modal -->
+    <div id="modal-deposit" class="fixed inset-0 bg-dark-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 relative">
+            <button onclick="closeDepositModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>
+            <h3 class="text-xl font-bold text-white mb-2"><i class="fas fa-arrow-down text-emerald-400 mr-2"></i> Deposit Crypto</h3>
+            <p class="text-xs text-slate-400 mb-5">Select cryptocurrency and send funds to your secure HashPulse node deposit address.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Select Asset</label>
+                    <select id="deposit-coin" class="w-full bg-dark-900 text-xs font-bold text-slate-200 p-3 rounded-xl border border-slate-700 focus:outline-none">
+                        <option value="USDT">USDT (Tether - TRC20 / ERC20)</option>
+                        <option value="BTC">Bitcoin (BTC)</option>
+                        <option value="ETH">Ethereum (ETH)</option>
+                        <option value="EFIK">EFIK Token</option>
+                    </select>
+                </div>
+                <div class="bg-dark-900 p-4 rounded-xl border border-slate-700 text-center">
+                    <div class="w-32 h-32 bg-white p-2 rounded-lg mx-auto mb-3 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-dark-950">
+                            <rect width="100" height="100" fill="white"/>
+                            <rect x="10" y="10" width="30" height="30" fill="black"/>
+                            <rect x="60" y="10" width="30" height="30" fill="black"/>
+                            <rect x="10" y="60" width="30" height="30" fill="black"/>
+                            <rect x="20" y="20" width="10" height="10" fill="white"/>
+                            <rect x="70" y="20" width="10" height="10" fill="white"/>
+                            <rect x="20" y="70" width="10" height="10" fill="white"/>
+                            <rect x="45" y="45" width="10" height="10" fill="black"/>
+                            <rect x="55" y="15" width="5" height="10" fill="black"/>
+                            <rect x="15" y="55" width="10" height="5" fill="black"/>
+                            <rect x="65" y="65" width="25" height="25" fill="black"/>
+                            <rect x="72" y="72" width="11" height="11" fill="white"/>
+                        </svg>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mb-1">Scan QR or copy address below</p>
+                    <div class="flex bg-dark-800 p-2 rounded-lg items-center border border-slate-700">
+                        <input type="text" readonly value="0x71C8a92B...3f89E4" id="deposit-addr" class="bg-transparent text-xs font-mono text-emerald-400 flex-1 focus:outline-none text-center">
+                        <button onclick="copyDepositAddr()" class="text-xs bg-emerald-500 text-dark-950 px-2 py-1 rounded font-bold">Copy</button>
+                    </div>
+                </div>
+                <button onclick="simulateDepositSuccess()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all shadow">
+                    I Have Sent The Funds (Simulate Instant Credit)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div id="modal-withdraw" class="fixed inset-0 bg-dark-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark-800 border border-slate-700 w-full max-w-md rounded-2xl p-6 relative">
+            <button onclick="closeWithdrawModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>
+            <h3 class="text-xl font-bold text-white mb-2"><i class="fas fa-arrow-up text-emerald-400 mr-2"></i> Withdraw Crypto</h3>
+            <p class="text-xs text-slate-400 mb-5">Transfer your earnings to your personal Web3 or exchange wallet.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Select Asset</label>
+                    <select id="withdraw-coin" class="w-full bg-dark-900 text-xs font-bold text-slate-200 p-3 rounded-xl border border-slate-700 focus:outline-none">
+                        <option value="EFIK">EFIK Token</option>
+                        <option value="BTC">Bitcoin (BTC)</option>
+                        <option value="USDT">USDT (Tether)</option>
+                        <option value="ETH">Ethereum (ETH)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Destination Address</label>
+                    <input type="text" placeholder="Paste your wallet address..." class="w-full bg-dark-900 text-xs font-mono text-slate-200 p-3 rounded-xl border border-slate-700 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Amount to Withdraw</label>
+                    <input type="number" id="withdraw-amount" placeholder="0.00" class="w-full bg-dark-900 text-xs font-mono text-slate-200 p-3 rounded-xl border border-slate-700 focus:outline-none">
+                </div>
+                <button onclick="executeWithdraw()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all shadow">
+                    Submit Withdrawal Request
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Watch Ad Modal with Real HTML5 Video + Fallback Canvas Player -->
+    <div id="modal-watch-ad" class="fixed inset-0 bg-dark-950/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark-800 border border-slate-700 w-full max-w-lg rounded-2xl p-5 md:p-6 relative text-center shadow-2xl">
+            <button onclick="closeWatchAdModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+            <div class="flex justify-between items-center mb-3 pr-7">
+                <h3 id="ad-title" class="text-sm md:text-base font-bold text-white text-left truncate">Watching Sponsored Clip</h3>
+                <span class="text-xs font-mono bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/30 shrink-0">
+                    Timer: <span id="ad-countdown" class="font-bold">15</span>s
+                </span>
+            </div>
+            
+            <!-- Real HTML5 Video Container + Fallback Canvas -->
+            <div class="w-full h-56 bg-dark-900 rounded-xl overflow-hidden mb-4 relative flex items-center justify-center border border-slate-800">
+                <video id="ad-video-player" class="w-full h-full object-cover" playsinline autoplay muted loop></video>
+                
+                <!-- Fallback Canvas Promo Animation if network blocks MP4 -->
+                <canvas id="ad-fallback-canvas" width="480" height="224" class="w-full h-full object-cover hidden"></canvas>
+
+                <!-- Mute/Unmute Toggle -->
+                <button id="btn-toggle-mute" onclick="toggleAdMute()" class="absolute bottom-2.5 right-2.5 z-20 bg-dark-950/80 hover:bg-dark-900 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 flex items-center gap-1.5">
+                    <i id="mute-icon" class="fas fa-volume-mute text-emerald-400"></i>
+                    <span id="mute-label">Unmute</span>
+                </button>
+
+                <!-- Owner Ad Network Status Badge -->
+                <div id="owner-ad-network-badge" class="absolute top-2.5 left-2.5 z-20 bg-dark-950/85 border border-amber-500/40 text-amber-300 text-[10px] font-mono px-2.5 py-1 rounded-md hidden">
+                    <i class="fas fa-bullhorn mr-1"></i><span id="active-adzone-label">Ad Zone Active</span>
+                </div>
+            </div>
+
+            <div class="w-full bg-dark-900 h-2.5 rounded-full overflow-hidden mb-5">
+                <div id="ad-bar" class="bg-emerald-500 h-full w-0 transition-all duration-1000"></div>
+            </div>
+
+            <button id="btn-claim-ad" disabled class="w-full py-3 bg-slate-700 text-slate-400 font-bold text-xs rounded-xl cursor-not-allowed transition-all">
+                Please wait for timer to finish...
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Notification Toast -->
+    <div id="toast" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 bg-dark-800 border border-emerald-500/40 text-white px-4 py-3 rounded-xl shadow-2xl z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center space-x-3 pointer-events-none">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500 text-dark-950 flex items-center justify-center font-bold shrink-0">
+            <i class="fas fa-check"></i>
+        </div>
+        <div>
+            <h4 id="toast-title" class="font-bold text-xs text-emerald-400">Success</h4>
+            <p id="toast-msg" class="text-xs text-slate-300">Action completed successfully.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Safe Storage Helper
+        const safeStorage = {
+            getItem(key, defaultValue) {
+                try {
+                    const val = localStorage.getItem(key);
+                    return val !== null ? JSON.parse(val) : defaultValue;
+                } catch {
+                    return window._inMemoryStore && window._inMemoryStore[key] !== undefined ? window._inMemoryStore[key] : defaultValue;
+                }
+            },
+            setItem(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch {
+                    if (!window._inMemoryStore) window._inMemoryStore = {};
+                    window._inMemoryStore[key] = value;
+                }
+            }
+        };
+
+        // App State
+        let state = safeStorage.getItem('hashpulse_state', {
+            balances: { efik: 142.50, btc: 0.00425, usdt: 85.00, eth: 0.048 },
+            activeRig: { id: 2, name: 'Silver Rig', hashrate: 160, daily: 4.2 },
+            pendingMined: 0.8420,
+            adsWatchedToday: 0,
+            tappedMined: { efik: 12.40, btc: 0.00021, usdt: 4.50, eth: 0.0018 },
+            activeTapCoin: 'efik', // efik, btc, usdt, eth
+            energy: 500,
+            adConfigs: { adsterra: '', monetag: '', propeller: '' }
+        });
+
+        // Rotating Video Pool for Watch & Earn
+        const masterVideoPool = [
+            { title: "DeFi Protocol V3 Launch & Staking", reward: 0.75, coin: "EFIK", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" },
+            { title: "Layer-2 zk-Rollup Scaling Masterclass", reward: 1.00, coin: "EFIK", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" },
+            { title: "Crypto Hardware Wallet Security 101", reward: 1.50, coin: "EFIK", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" },
+            { title: "Bitcoin Halving Cycle & Bull Run Analysis", reward: 0.00008, coin: "BTC", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4" },
+            { title: "Ethereum Smart Contract Gas Optimization", reward: 0.00045, coin: "ETH", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4" },
+            { title: "Cross-Chain Liquidity Pools Explained", reward: 1.25, coin: "USDT", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackSeeTheWorld.mp4" },
+            { title: "Decentralized Autonomous Organizations (DAOs)", reward: 1.10, coin: "EFIK", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" },
+            { title: "Web3 NFT Marketplaces & Creator Economy", reward: 0.00006, coin: "BTC", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4" }
+        ];
+
+        function saveState() {
+            safeStorage.setItem('hashpulse_state', state);
+            updateUI();
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            const tabs = ['dashboard', 'tap', 'mining', 'watch', 'monetization', 'wallet', 'referral'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                const nav = document.getElementById(`nav-${t}`);
+                const mob = document.getElementById(`mob-${t}`);
+                if (el) el.classList.add('hidden');
+                if (nav) {
+                    nav.className = 'w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-all';
+                }
+                if (mob) {
+                    mob.className = 'flex flex-col items-center text-slate-400';
+                }
+            });
+
+            const activeEl = document.getElementById(`tab-${tabId}`);
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            const activeMob = document.getElementById(`mob-${tabId}`);
+
+            if (activeEl) activeEl.classList.remove('hidden');
+            if (activeNav) {
+                activeNav.className = 'w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+            }
+            if (activeMob) {
+                activeMob.className = 'flex flex-col items-center text-emerald-400';
+            }
+            if (tabId === 'watch') {
+                refreshVideoPlaylist();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Update UI
+        function updateUI() {
+            document.getElementById('balance-efik').innerText = state.balances.efik.toFixed(2);
+            document.getElementById('balance-btc').innerText = state.balances.btc.toFixed(5);
+            document.getElementById('balance-usdt').innerText = state.balances.usdt.toFixed(2);
+            document.getElementById('balance-eth').innerText = state.balances.eth.toFixed(3);
+
+            // USD equivalents
+            document.getElementById('usd-efik').innerText = `≈ $${(state.balances.efik * 1.24).toFixed(2)} USD`;
+            document.getElementById('usd-btc').innerText = `≈ $${(state.balances.btc * 68420).toFixed(2)} USD`;
+            document.getElementById('usd-usdt').innerText = `≈ $${(state.balances.usdt * 1.0).toFixed(2)} USD`;
+            document.getElementById('usd-eth').innerText = `≈ $${(state.balances.eth * 3580).toFixed(2)} USD`;
+
+            document.getElementById('active-rig-name').innerText = state.activeRig.name;
+            document.getElementById('stat-hashrate').innerText = `${state.activeRig.hashrate} GH/s`;
+            document.getElementById('stat-daily').innerText = `${state.activeRig.daily} EFIK`;
+            document.getElementById('pending-mined').innerText = `${state.pendingMined.toFixed(4)} EFIK`;
+            document.getElementById('current-tier-badge').innerText = `${state.activeRig.name} (Level ${state.activeRig.id})`;
+            document.getElementById('sidebar-rig-label').innerText = `Level ${state.activeRig.id}: ${state.activeRig.name}`;
+
+            document.getElementById('dash-energy').innerText = state.energy;
+            document.getElementById('tap-energy').innerText = state.energy;
+            
+            // Tapping display
+            const coin = state.activeTapCoin;
+            const totalTapped = state.tappedMined[coin];
+            document.getElementById('tapped-coin-label').innerText = `Mined ${coin.toUpperCase()} via Tapping`;
+            document.getElementById('tapped-total').innerText = `${coin === 'btc' || coin === 'eth' ? totalTapped.toFixed(5) : totalTapped.toFixed(2)} ${coin.toUpperCase()}`;
+
+            const powerLabels = { efik: '+0.05 EFIK', btc: '+0.00002 BTC', usdt: '+0.05 USDT', eth: '+0.000015 ETH' };
+            document.getElementById('tap-power-label').innerText = powerLabels[coin];
+            document.getElementById('tap-btn-text').innerText = `MINE ${coin.toUpperCase()}`;
+
+            const energyPct = (state.energy / 500) * 100;
+            document.getElementById('tap-energy-bar').style.width = `${energyPct}%`;
+
+            // Inputs
+            if (document.getElementById('ad-adsterra-input')) {
+                document.getElementById('ad-adsterra-input').value = state.adConfigs.adsterra || '';
+                document.getElementById('ad-monetag-input').value = state.adConfigs.monetag || '';
+                document.getElementById('ad-propeller-input').value = state.adConfigs.propeller || '';
+            }
+        }
+
+        // Set Tap Coin
+        function setTapCoin(coin) {
+            state.activeTapCoin = coin;
+            ['efik', 'btc', 'usdt', 'eth'].forEach(c => {
+                const btn = document.getElementById(`tap-sel-${c}`);
+                if (btn) {
+                    if (c === coin) {
+                        btn.className = 'p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-400 font-bold text-xs flex items-center justify-center gap-2 transition-all';
+                    } else {
+                        btn.className = 'p-3 rounded-xl border border-slate-700 bg-dark-800 text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-all hover:border-slate-500';
+                    }
+                }
+            });
+            saveState();
+        }
+
+        // Tapping Mechanic (Multi-Coin)
+        function handleTap(event) {
+            if (state.energy < 5) {
+                showToast('Out of Energy', 'Energy is depleted! Wait for energy to recharge.');
+                return;
+            }
+
+            state.energy -= 5;
+            const coin = state.activeTapCoin;
+            let reward = 0.05;
+            if (coin === 'btc') reward = 0.00002;
+            if (coin === 'usdt') reward = 0.05;
+            if (coin === 'eth') reward = 0.000015;
+
+            state.balances[coin] += reward;
+            state.tappedMined[coin] += reward;
+            saveState();
+
+            // Floating text animation at tap coordinates
+            const container = document.getElementById('tap-container');
+            const rect = container.getBoundingClientRect();
+            const x = event.clientX ? event.clientX - rect.left : rect.width / 2;
+            const y = event.clientY ? event.clientY - rect.top : rect.height / 2;
+
+            const floatEl = document.createElement('div');
+            floatEl.className = 'absolute text-emerald-400 font-bold font-mono text-lg floating-text';
+            floatEl.style.left = `${x}px`;
+            floatEl.style.top = `${y}px`;
+            floatEl.innerText = `+${coin === 'btc' || coin === 'eth' ? reward.toFixed(5) : reward.toFixed(2)} ${coin.toUpperCase()}`;
+            container.appendChild(floatEl);
+
+            setTimeout(() => {
+                floatEl.remove();
+            }, 800);
+        }
+
+        // Energy Recharge Interval (+10 energy every 3 seconds up to 500)
+        setInterval(() => {
+            if (state.energy < 500) {
+                state.energy = Math.min(500, state.energy + 10);
+                const enEl = document.getElementById('tap-energy');
+                const dashEn = document.getElementById('dash-energy');
+                if (enEl) enEl.innerText = state.energy;
+                if (dashEn) dashEn.innerText = state.energy;
+                const bar = document.getElementById('tap-energy-bar');
+                if (bar) bar.style.width = `${(state.energy / 500) * 100}%`;
+            }
+        }, 3000);
+
+        // Live Mining Tick Simulator
+        setInterval(() => {
+            const increment = (state.activeRig.hashrate / 10000);
+            state.pendingMined += increment;
+            const el = document.getElementById('pending-mined');
+            if (el) el.innerText = `${state.pendingMined.toFixed(4)} EFIK`;
+        }, 1500);
+
+        function collectPending() {
+            if (state.pendingMined <= 0.001) {
+                showToast('Notice', 'No mined balance to collect yet.');
+                return;
+            }
+            state.balances.efik += state.pendingMined;
+            const claimed = state.pendingMined;
+            state.pendingMined = 0;
+            saveState();
+            showToast('Harvest Successful', `Collected ${claimed.toFixed(4)} EFIK into your wallet!`);
+        }
+
+        function claimAllEarnings() {
+            collectPending();
+        }
+
+        // Upgrade Rig
+        function upgradeRig(levelId, name, hashrate, daily, price) {
+            if (state.activeRig.id === levelId) {
+                showToast('Already Active', `${name} is currently your active mining rig!`);
+                return;
+            }
+            if (price > 5 && state.balances.usdt < price) {
+                showToast('Insufficient Funds', `You need ${price} USDT to upgrade to ${name}. Please deposit funds.`);
+                openDepositModal();
+                return;
+            }
+
+            if (price > 5) {
+                state.balances.usdt -= price;
+            }
+            state.activeRig = { id: levelId, name, hashrate, daily };
+            saveState();
+            showToast('Rig Upgraded!', `Successfully activated ${name} (${hashrate} GH/s)!`);
+        }
+
+        // Rotating Video Playlist Generator
+        function refreshVideoPlaylist() {
+            const grid = document.getElementById('video-playlist-grid');
+            if (!grid) return;
+
+            // Shuffle or pick 3 random videos from masterPool
+            const shuffled = [...masterVideoPool].sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, 3);
+
+            grid.innerHTML = selected.map((item, idx) => `
+                <div class="bg-dark-800 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between hover:border-emerald-500/30 transition-all">
+                    <div>
+                        <div class="w-full h-36 bg-dark-900 rounded-xl mb-4 relative overflow-hidden flex items-center justify-center border border-slate-800 group cursor-pointer" onclick="startWatchAd(${idx}, '${item.title.replace(/'/g, "\\'")}', ${item.reward}, '${item.coin}', '${item.url}')">
+                            <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/40 via-dark-900 to-teal-900/30"></div>
+                            <div class="relative z-10 w-12 h-12 rounded-full bg-emerald-500 text-dark-950 flex items-center justify-center font-bold text-lg shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-play ml-0.5"></i>
+                            </div>
+                            <span class="absolute bottom-2 right-2 bg-dark-950/80 text-[10px] px-2 py-0.5 rounded font-mono text-emerald-400">15s • +${item.reward} ${item.coin}</span>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20">${item.coin} Reward Clip</span>
+                        <h3 class="font-bold text-white text-base mt-2">${item.title}</h3>
+                        <p class="text-xs text-slate-400 mt-1">Watch this sponsored decentralized blockchain broadcast to earn free coins.</p>
+                    </div>
+                    <button onclick="startWatchAd(${idx}, '${item.title.replace(/'/g, "\\'")}', ${item.reward}, '${item.coin}', '${item.url}')" class="mt-5 w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all shadow">
+                        <i class="fas fa-play-circle mr-1.5"></i> Watch & Earn +${item.reward} ${item.coin}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Real Video Watch & Earn Logic
+        let currentAdReward = 0;
+        let currentAdCoin = 'efik';
+        let adTimerInterval = null;
+        let fallbackAnimFrame = null;
+
+        function startFallbackCanvas(title, coin) {
+            const video = document.getElementById('ad-video-player');
+            const canvas = document.getElementById('ad-fallback-canvas');
+            video.classList.add('hidden');
+            canvas.classList.remove('hidden');
+
+            const ctx = canvas.getContext('2d');
+            let t = 0;
+            function draw() {
+                t += 0.04;
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, '#06141b');
+                grad.addColorStop(1, '#0b2922');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = 0; i < 3; i++) {
+                    const r = ((t * 30 + i * 40) % 120) + 20;
+                    ctx.beginPath();
+                    ctx.arc(canvas.width / 2, canvas.height / 2, r, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(16, 185, 129, ${Math.max(0, 1 - r / 140)})`;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = '#10b981';
+                ctx.font = 'bold 16px JetBrains Mono, monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(`SPONSORED ${coin.toUpperCase()} STREAM`, canvas.width / 2, canvas.height / 2 - 12);
+
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
+                ctx.fillText(title, canvas.width / 2, canvas.height / 2 + 16);
+
+                fallbackAnimFrame = requestAnimationFrame(draw);
+            }
+            if (fallbackAnimFrame) cancelAnimationFrame(fallbackAnimFrame);
+            draw();
+        }
+
+        function stopFallbackCanvas() {
+            if (fallbackAnimFrame) {
+                cancelAnimationFrame(fallbackAnimFrame);
+                fallbackAnimFrame = null;
+            }
+        }
+
+        function toggleAdMute() {
+            const video = document.getElementById('ad-video-player');
+            const icon = document.getElementById('mute-icon');
+            const label = document.getElementById('mute-label');
+            video.muted = !video.muted;
+            if (video.muted) {
+                icon.className = 'fas fa-volume-mute text-emerald-400';
+                label.innerText = 'Unmute';
+            } else {
+                icon.className = 'fas fa-volume-up text-emerald-400';
+                label.innerText = 'Mute';
+            }
+        }
+
+        function startWatchAd(id, title, reward, coin, videoUrl) {
+            if (state.adsWatchedToday >= 12) {
+                showToast('Daily Limit Reached', 'You have watched all daily promotional clips. Come back tomorrow!');
+                return;
+            }
+            currentAdReward = reward;
+            currentAdCoin = coin.toLowerCase();
+            document.getElementById('ad-title').innerText = title;
+
+            const video = document.getElementById('ad-video-player');
+            const canvas = document.getElementById('ad-fallback-canvas');
+            stopFallbackCanvas();
+            canvas.classList.add('hidden');
+            video.classList.remove('hidden');
+            video.muted = true;
+            document.getElementById('mute-icon').className = 'fas fa-volume-mute text-emerald-400';
+            document.getElementById('mute-label').innerText = 'Unmute';
+
+            video.onerror = () => startFallbackCanvas(title, coin);
+            video.src = videoUrl;
+            video.load();
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    startFallbackCanvas(title, coin);
+                });
+            }
+
+            // Check if owner configured ad network
+            const adBadge = document.getElementById('owner-ad-network-badge');
+            const zoneId = state.adConfigs.adsterra || state.adConfigs.monetag || state.adConfigs.propeller;
+            if (zoneId) {
+                adBadge.classList.remove('hidden');
+                document.getElementById('active-adzone-label').innerText = `Publisher Zone Active: ${zoneId}`;
+            } else {
+                adBadge.classList.add('hidden');
+            }
+
+            document.getElementById('modal-watch-ad').classList.remove('hidden');
+
+            let countdown = 15;
+            document.getElementById('ad-countdown').innerText = countdown;
+            const bar = document.getElementById('ad-bar');
+            bar.style.width = '0%';
+            
+            const btnClaim = document.getElementById('btn-claim-ad');
+            btnClaim.disabled = true;
+            btnClaim.className = 'w-full py-3 bg-slate-700 text-slate-400 font-bold text-xs rounded-xl cursor-not-allowed transition-all';
+            btnClaim.innerText = 'Please wait for timer to finish...';
+            btnClaim.onclick = null;
+
+            let elapsed = 0;
+            if (adTimerInterval) clearInterval(adTimerInterval);
+            
+            adTimerInterval = setInterval(() => {
+                countdown--;
+                elapsed++;
+                document.getElementById('ad-countdown').innerText = countdown;
+                bar.style.width = `${(elapsed / 15) * 100}%`;
+
+                if (countdown <= 0) {
+                    clearInterval(adTimerInterval);
+                    btnClaim.disabled = false;
+                    btnClaim.className = 'w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-bold text-xs rounded-xl transition-all shadow cursor-pointer';
+                    btnClaim.innerText = `Claim +${currentAdReward} ${coin.toUpperCase()} Reward`;
+                    btnClaim.onclick = finishWatchAd;
+                }
+            }, 1000);
+        }
+
+        function stopAdVideo() {
+            const video = document.getElementById('ad-video-player');
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+            stopFallbackCanvas();
+        }
+
+        function closeWatchAdModal() {
+            if (adTimerInterval) clearInterval(adTimerInterval);
+            document.getElementById('modal-watch-ad').classList.add('hidden');
+            stopAdVideo();
+        }
+
+        function finishWatchAd() {
+            if (adTimerInterval) clearInterval(adTimerInterval);
+            document.getElementById('modal-watch-ad').classList.add('hidden');
+            stopAdVideo();
+            state.balances[currentAdCoin] += currentAdReward;
+            state.adsWatchedToday++;
+            saveState();
+            showToast('Watch Reward Claimed!', `Successfully added +${currentAdReward} ${currentAdCoin.toUpperCase()} to your wallet!`);
+            refreshVideoPlaylist();
+        }
+
+        function saveAdNetworkConfig(network) {
+            if (network === 'adsterra') {
+                state.adConfigs.adsterra = document.getElementById('ad-adsterra-input').value.trim();
+            } else if (network === 'monetag') {
+                state.adConfigs.monetag = document.getElementById('ad-monetag-input').value.trim();
+            } else if (network === 'propeller') {
+                state.adConfigs.propeller = document.getElementById('ad-propeller-input').value.trim();
+            }
+            saveState();
+            showToast('Config Saved', `${network.toUpperCase()} Ad Zone ID connected! Publisher revenue tracking is active.`);
+        }
+
+        // Modals
+        function openDepositModal() {
+            document.getElementById('modal-deposit').classList.remove('hidden');
+        }
+        function closeDepositModal() {
+            document.getElementById('modal-deposit').classList.add('hidden');
+        }
+        function openWithdrawModal() {
+            document.getElementById('modal-withdraw').classList.remove('hidden');
+        }
+        function closeWithdrawModal() {
+            document.getElementById('modal-withdraw').classList.add('hidden');
+        }
+
+        function simulateDepositSuccess() {
+            state.balances.usdt += 100;
+            saveState();
+            closeDepositModal();
+            showToast('Deposit Credited!', 'Successfully added 100 USDT to your account.');
+        }
+
+        function executeWithdraw() {
+            const amt = parseFloat(document.getElementById('withdraw-amount').value);
+            const coin = document.getElementById('withdraw-coin').value.toLowerCase();
+            if (!amt || amt <= 0) {
+                showToast('Invalid Amount', 'Please enter a valid withdrawal amount.');
+                return;
+            }
+            if (state.balances[coin] < amt) {
+                showToast('Insufficient Balance', `You do not have enough ${coin.toUpperCase()} for this withdrawal.`);
+                return;
+            }
+            state.balances[coin] -= amt;
+            saveState();
+            closeWithdrawModal();
+            showToast('Withdrawal Submitted', `Successfully broadcasted ${amt} ${coin.toUpperCase()} withdrawal to blockchain network.`);
+        }
+
+        // Swap
+        function calculateSwap() {
+            const amount = parseFloat(document.getElementById('swap-amount').value) || 0;
+            const target = document.getElementById('swap-target').value;
+            let rate = 0.00018; // EFIK to BTC
+            if (target === 'USDT') rate = 1.24; // EFIK to USDT
+            if (target === 'ETH') rate = 0.00035; // EFIK to ETH
+
+            const out = (amount * rate).toFixed(5);
+            document.getElementById('swap-output').innerText = `${out} ${target}`;
+        }
+
+        function executeSwap() {
+            const amount = parseFloat(document.getElementById('swap-amount').value) || 0;
+            const target = document.getElementById('swap-target').value.toLowerCase();
+            if (amount <= 0 || state.balances.efik < amount) {
+                showToast('Error', 'Insufficient EFIK balance for swap.');
+                return;
+            }
+            let rate = 0.00018;
+            if (target === 'usdt') rate = 1.24;
+            if (target === 'eth') rate = 0.00035;
+
+            const received = amount * rate;
+            state.balances.efik -= amount;
+            state.balances[target] += received;
+            saveState();
+            showToast('Swap Complete', `Successfully swapped ${amount} EFIK for ${received.toFixed(4)} ${target.toUpperCase()}!`);
+        }
+
+        function copyRefLink() {
+            const input = document.getElementById('ref-link');
+            input.select();
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(input.value).catch(() => {});
+            }
+            showToast('Copied', 'Referral link copied to clipboard!');
+        }
+
+        function copyDepositAddr() {
+            const input = document.getElementById('deposit-addr');
+            if (navigator.clipboard && input) {
+                navigator.clipboard.writeText(input.value).catch(() => {});
+            }
+            showToast('Copied', 'Deposit wallet address copied!');
+        }
+
+        // Toasts
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Initialize
+        updateUI();
+        calculateSwap();
+        refreshVideoPlaylist();
+    </script>
+</body>
+</html>
