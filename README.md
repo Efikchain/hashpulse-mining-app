@@ -1,0 +1,1 @@
+# hashpulse-mining-app
